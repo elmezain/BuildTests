@@ -199,6 +199,8 @@ details.more .grid{margin-top:12px}
 .chip.hall{background:var(--teal);color:#fff;font-weight:700;direction:ltr}
 :root[data-theme="dark"] .chip.hall{color:#06312E}
 .chip.res{background:var(--goldL);color:var(--goldT);font-weight:700}
+.chip.gen{background:#E6E8FA;color:#3F4296;font-weight:700}
+:root[data-theme="dark"] .chip.gen{background:#2C2F63;color:#C9CCF5}
 .chip button{background:none;border:none;cursor:pointer;color:inherit;opacity:.65;padding:0;padding-inline-start:2px;font-size:15px;line-height:1}
 .chip button:hover{opacity:1}
 .x{background:none;border:none;color:var(--mut);cursor:pointer;font-size:18px;line-height:1;padding:4px 7px;border-radius:7px}
@@ -23472,7 +23474,7 @@ const STR = {
     kDays:'أيام الاختبار', kPeriods:'الفترات', kCourses:'المقررات', kHalls:'القاعات', kStudents:'الطلاب المسجلون', kProctors:'المراقبون', kDuties:'إجمالي التكليفات', kRate:'نسبة الحضور',
     rNoAtt:'لم تُدخل أعداد الحضور بعد (من تبويب التقرير اليومي).', rCover:'مقررات سُجّل حضورها', rSessions:'عدد الفترات', rSharedNote:'يُقسَّم عدد طلاب المجموعة بالتساوي عند اشتراك أكثر من قاعة.', rWorkSum:'ملخص العبء', rMembers:'الأعضاء', rPrepBy:'أعدّ التقرير', regd:'العدد', present:'الحاضرون', absent:'الغائبون', deprived:'المحرومون', procSig:'المراقبون والتوقيع', period:'الفترة', grand:'الإجمالي', notes:'ملاحظات',
     exams:EXAMS_AR, sectStudents:'شطر الطلاب', sectFemale:'شطر الطالبات',
-    day:'اليوم', time:'الوقت', courses:'المقررات', course:'المقرر', code:'رمز المقرر', cnt:'عدد الطلاب', hall:'القاعة', procs:'المراقبون', reserve:'الاحتياطي', reserveFull:'المراقب الاحتياطي', sampleName:'اسم',
+    day:'اليوم', time:'الوقت', courses:'المقررات', course:'المقرر', code:'رمز المقرر', cnt:'عدد الطلاب', hall:'القاعة', procs:'المراقبون', reserve:'الاحتياطي', reserveFull:'المراقب الاحتياطي', general:'المراقب العام', generalFull:'المراقب العام', dutyGen:'مراقب عام', dutyGenN:'مراقب عام', genNote:'مراقب عام: يتابع سير الاختبار في الأدوار', sampleName:'اسم',
     week:'الأسبوع ', examDays:'أيام الاختبارات', noDays:'لم تُضَف أيام إلى الجدول بعد.',
     memberTag:'عضو هيئة التدريس', iName:'الاسم', iDept:'القسم العلمي', iUser:'رمز المستخدم', iSect:'الشطر', iExam:'نوع الاختبار', iSem:'الفصل / العام',
     num:'م', dayDate:'اليوم والتاريخ', duty:'المهمة', coProc:'يشاركه المراقبة', dutyPrc:'مراقبة', dutyRes:'احتياطي',
@@ -23486,7 +23488,7 @@ const STR = {
     kDays:'Exam days', kPeriods:'Periods', kCourses:'Courses', kHalls:'Halls', kStudents:'Registered students', kProctors:'Proctors', kDuties:'Total duties', kRate:'Attendance rate',
     rNoAtt:'Attendance numbers have not been entered yet (from the Daily Report tab).', rCover:'Courses with attendance', rSessions:'Sessions', rSharedNote:'A group’s students are split evenly when it uses more than one hall.', rWorkSum:'Workload summary', rMembers:'Members', rPrepBy:'Prepared by', regd:'Students', present:'Present', absent:'Absent', deprived:'Debarred', procSig:'Proctors & Signature', period:'Period', grand:'Total', notes:'Notes',
     exams:{mid1:'First Midterm Exam', mid2:'Second Midterm Exam', final:'Final Exams'}, sectStudents:'Male Students Section', sectFemale:'Female Students Section',
-    day:'Day', time:'Time', courses:'Courses', course:'Course', code:'Course code', cnt:'No. of students', hall:'Hall', procs:'Proctors', reserve:'Reserve', reserveFull:'Reserve proctor', sampleName:'Name',
+    day:'Day', time:'Time', courses:'Courses', course:'Course', code:'Course code', cnt:'No. of students', hall:'Hall', procs:'Proctors', reserve:'Reserve', reserveFull:'Reserve proctor', general:'General Proctor', generalFull:'General Proctor', dutyGen:'General', dutyGenN:'General proctor', genNote:'General proctor: oversees the exam floor', sampleName:'Name',
     week:'Week ', examDays:'Exam Days', noDays:'No days have been added yet.',
     memberTag:'Faculty Member', iName:'Name', iDept:'Department', iUser:'User Code', iSect:'Section', iExam:'Exam Type', iSem:'Semester / Year',
     num:'#', dayDate:'Day & Date', duty:'Duty', coProc:'Co-proctors', dutyPrc:'Proctor', dutyRes:'Reserve',
@@ -23533,7 +23535,7 @@ const EN = {
   // نافذة الاختيار
   'ابحث بالاسم…':'Search by name…','كل الأقسام':'All departments','القسم':'Department','إظهار أعضاء الشطر الآخر':'Show members of the other section',
   'إضافة اسم من خارج القائمة (مثال: د. فلان)':'Add a name from outside the list (e.g. Dr. Name)','مراقب من خارج القائمة':'Proctor from outside the list','بدون احتياطي':'No reserve',
-  'لا توجد نتائج مطابقة.':'No matching results.','اختيار المراقب الاحتياطي':'Select reserve proctor','مكلّف بنفس التوقيت':'Assigned at the same time',
+  'لا توجد نتائج مطابقة.':'No matching results.','اختيار المراقبين الاحتياطيين':'Select reserve proctors','اختيار المراقب العام':'Select general proctor','المراقب العام:':'General proctor:','تعديل':'Edit','مكلّف بنفس التوقيت':'Assigned at the same time',
   // الجداول الكاملة
   'الجدول الكامل (أعضاء التدريس)':'Full Schedule (Faculty)','الجدول الكامل (طلبة)':'Full Schedule (Students)',
   'يتضمن المراقبين والاحتياطي. معاينة بحجم الورقة، وتُطبع كل مجموعة أسبوع في صفحة مستقلة.':'Includes proctors and reserve. Paper-size preview; each week prints on its own page.',
@@ -23657,7 +23659,7 @@ function normalize(s){
   s.days.forEach(d => {
     d.id = d.id || uid(); d.slots = Array.isArray(d.slots) ? d.slots : [];
     d.slots.forEach(sl => {
-      sl.id = sl.id || uid(); sl.groups = Array.isArray(sl.groups) ? sl.groups : []; sl.reserve = sl.reserve || null;
+      sl.id = sl.id || uid(); sl.groups = Array.isArray(sl.groups) ? sl.groups : []; { const r0 = Array.isArray(sl.reserves) ? sl.reserves : (sl.reserve ? [sl.reserve] : []); sl.reserves = [...new Set(r0.filter(Boolean))]; delete sl.reserve; sl.general = [...new Set((Array.isArray(sl.general) ? sl.general : (sl.general ? [sl.general] : [])).filter(Boolean))]; }
       sl.groups.forEach(g => {
         g.id = g.id || uid(); g.halls = g.halls || []; g.proctors = g.proctors || []; g.courses = g.courses || [];
         g.courses.forEach(c => { c.id = c.id || uid(); c.codes = Array.isArray(c.codes) ? c.codes : parseCodes(c.codes); c.count = String(c.count ?? ''); c.name = c.name || ''; c.nameEn = c.nameEn || ''; c.sections = Array.isArray(c.sections) ? c.sections.map(x => ({id:x.id || uid(), name:String(x.name ?? ''), count:String(x.count ?? '')})) : []; const at = c.att || {}; c.att = {p:String(at.p ?? ''), a:String(at.a ?? ''), d:String(at.d ?? '')}; });
@@ -23790,10 +23792,14 @@ async function initSync(){
 }
 
 /* ================= تجميع المهام والتحقق ================= */
+const RSV = s => Array.isArray(s.reserves) ? s.reserves : [];
+const GEN = s => Array.isArray(s.general) ? s.general : [];
+const namesOf = ids => ids.map(i => snm(who(i)));
 function collect(rec = S){
   const out = [];
   for(const d of rec.days) for(const s of d.slots){
-    if(s.reserve) out.push({fid:s.reserve, role:'res', date:d.date, start:s.start, end:s.end, day:d, slot:s, group:null, unit:s.id + ':res'});
+    RSV(s).forEach(f => out.push({fid:f, role:'res', date:d.date, start:s.start, end:s.end, day:d, slot:s, group:null, unit:s.id + ':res'}));
+    GEN(s).forEach(f => out.push({fid:f, role:'gen', date:d.date, start:s.start, end:s.end, day:d, slot:s, group:null, unit:s.id + ':gen'}));
     for(const g of s.groups) for(const p of g.proctors) out.push({fid:p, role:'prc', date:d.date, start:s.start, end:s.end, day:d, slot:s, group:g, unit:s.id + ':' + g.id});
   }
   return out;
@@ -23814,7 +23820,7 @@ function validate(){
     });
   }));
   const a = collect(), seen = new Set();
-  const rl = r => r === 'res' ? tt('احتياطي', 'reserve') : tt('مراقب', 'proctor');
+  const rl = r => r === 'res' ? tt('احتياطي', 'reserve') : r === 'gen' ? tt('مراقب عام', 'general proctor') : tt('مراقب', 'proctor');
   for(let i = 0; i < a.length; i++) for(let j = i+1; j < a.length; j++){
     const x = a[i], y = a[j];
     if(x.fid !== y.fid || x.date !== y.date || x.unit === y.unit || !overlap(x.start, x.end, y.start, y.end)) continue;
@@ -23844,7 +23850,7 @@ function stripFor(rec, g){
   const bad = id => { const w = who(id); return w && !w.external && !w.missing && w.gender !== g; };
   let n = 0;
   rec.days.forEach(d => d.slots.forEach(s => {
-    if(s.reserve && bad(s.reserve)){ s.reserve = null; n++; }
+    { const b1 = RSV(s).length, b2 = GEN(s).length; s.reserves = RSV(s).filter(f => !bad(f)); s.general = GEN(s).filter(f => !bad(f)); n += (b1 - s.reserves.length) + (b2 - s.general.length); }
     s.groups.forEach(gr => { const b = gr.proctors.length; gr.proctors = gr.proctors.filter(p => !bad(p)); n += b - gr.proctors.length; });
   }));
   return n;
@@ -23924,6 +23930,9 @@ const SHEET_CSS = `
 .paper td.c-time .tsep{display:block;width:3.2mm;height:1px;background:#8FD0CA;margin:.5mm auto}
 .paper .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .paper td.c-res{background:#FFF8E6;text-align:center}
+.paper td.c-gen{background:#EEF0FB;text-align:center}
+.paper .gen{display:inline-block;max-width:100%;font-weight:700;font-size:8pt;color:#3F4296;border:1px solid #B9BDE6;background:#fff;border-radius:10px;padding:.6mm 1.8mm;line-height:1.3;overflow-wrap:anywhere;margin:.3mm 0}
+.paper td.c-res .res{margin:.3mm 0}
 .paper .res{display:inline-block;max-width:100%;font-weight:700;font-size:8pt;color:#8A6410;border:1px solid #EBCB7B;background:#fff;border-radius:10px;padding:.6mm 1.8mm;line-height:1.3;overflow-wrap:anywhere}
 .paper .course{display:flex;flex-wrap:wrap;align-items:center;gap:1.6mm;padding:.9mm 0}
 .paper .secs{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:1mm 1.4mm;font-size:6.8pt;color:#666890;margin-top:-.2mm}
@@ -23946,6 +23955,7 @@ const SHEET_CSS = `
 .paper i.lg.cnt{color:#127A73;background:#E3F4F2;border-radius:20px;min-width:0}
 .paper i.lg.hall{font-family:'DejaVu Sans',Arial;color:#fff;background:#1E9E96;width:auto;margin:0;display:inline-block;padding:.5mm 1.6mm}
 .paper i.lg.res{color:#8A6410;background:#FFF8E6;border:1px solid #EBCB7B;border-radius:20px}
+.paper i.lg.gen{color:#3F4296;background:#EEF0FB;border:1px solid #B9BDE6;border-radius:20px}
 .paper .pg{font-weight:700;color:#3F4296}
 .paper .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm;margin-bottom:3mm}
 .paper .kpi{background:#F7F7FC;border:1px solid #DCDDEE;border-radius:2.4mm;padding:2mm 3mm;text-align:center}
@@ -23992,6 +24002,7 @@ const SHEET_CSS = `
 .paper .role{display:inline-block;font-weight:700;font-size:8pt;border-radius:20px;padding:.5mm 2.6mm}
 .paper .role.prc{background:#E3F4F2;color:#127A73;margin:0}
 .paper .role.res{background:#FFF8E6;color:#8A6410;border:1px solid #EBCB7B}
+.paper .role.gen{background:#EEF0FB;color:#3F4296;border:1px solid #B9BDE6}
 .paper .sumline{margin-top:3mm;font-weight:700;font-size:9pt}
 .paper .sumline span{color:#666890;font-weight:500}
 .paper .approval{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:3mm;margin-top:7mm;break-inside:avoid;page-break-inside:avoid}
@@ -24041,7 +24052,7 @@ function courseHTML(c, showCount = true){
 }
 const timeHTML = (a, b) => `<span class="ltr">${esc(a || '—')}</span><span class="tsep"></span><span class="ltr">${esc(b || '—')}</span>`;
 function legendHTML(kind, showCount){
-  return `<div class="legend"><span><i class="lg code">CODE</i> ${T('code')}</span>${showCount ? `<span><i class="lg cnt">00</i> ${T('cnt')}</span>` : ''}<span><i class="lg hall">GF1</i> ${T('hall')}</span>${kind === 'staff' ? `<span><i class="lg res">${T('sampleName')}</i> ${T('reserveFull')}</span>` : ''}</div>`;
+  return `<div class="legend"><span><i class="lg code">CODE</i> ${T('code')}</span>${showCount ? `<span><i class="lg cnt">00</i> ${T('cnt')}</span>` : ''}<span><i class="lg hall">GF1</i> ${T('hall')}</span>${kind === 'staff' ? `<span><i class="lg res">${T('sampleName')}</i> ${T('reserveFull')}</span><span><i class="lg gen">${T('sampleName')}</i> ${T('generalFull')}</span>` : ''}</div>`;
 }
 function dateCell(d, rows){
   const h = hijri(d.date);
@@ -24053,12 +24064,8 @@ function fullTable(days, kind, showCount){
   days.forEach((d, di) => {
     const slots = d.slots, rowsOf = s => Math.max(1, s.groups.length);
     const dayRows = slots.reduce((a, s) => a + rowsOf(s), 0);
-    const resSpan = new Map();
-    for(let i = 0; i < slots.length;){
-      let j = i, span = rowsOf(slots[i]);
-      while(j + 1 < slots.length && (slots[j+1].reserve || '') === (slots[i].reserve || '')){ j++; span += rowsOf(slots[j]); }
-      resSpan.set(i, span); i = j + 1;
-    }
+    const spanMap = keyFn => { const m = new Map(); for(let i = 0; i < slots.length;){ let j = i, span = rowsOf(slots[i]); while(j + 1 < slots.length && keyFn(slots[j+1]) === keyFn(slots[i])){ j++; span += rowsOf(slots[j]); } m.set(i, span); i = j + 1; } return m; };
+    const resSpan = spanMap(s => RSV(s).join('|')), genSpan = spanMap(s => GEN(s).join('|'));
     let first = true;
     slots.forEach((s, si) => {
       const gs = s.groups.length ? s.groups : [null];
@@ -24071,14 +24078,15 @@ function fullTable(days, kind, showCount){
           tds += `<td class="c-hall">${g.halls.length ? chipsHTML(g.halls, 'hall') : '<span class="none">—</span>'}</td>`;
           if(staff) tds += `<td class="c-procs">${g.proctors.length ? g.proctors.map(p => `<span class="prc">${esc(snm(who(p)))}</span>`).join('') : '<span class="none">—</span>'}</td>`;
         } else tds += '<td class="c-courses"><span class="none">—</span></td><td class="c-hall"></td>' + (staff ? '<td class="c-procs"></td>' : '');
-        if(staff && gi === 0 && resSpan.has(si)) tds += `<td class="c-res" rowspan="${resSpan.get(si)}">${s.reserve ? `<span class="res">${esc(snm(who(s.reserve)))}</span>` : '<span class="none">—</span>'}</td>`;
+        if(staff && gi === 0 && resSpan.has(si)) tds += `<td class="c-res" rowspan="${resSpan.get(si)}">${RSV(s).length ? RSV(s).map(f => `<span class="res">${esc(snm(who(f)))}</span>`).join(' ') : '<span class="none">—</span>'}</td>`;
+        if(staff && gi === 0 && genSpan.has(si)) tds += `<td class="c-gen" rowspan="${genSpan.get(si)}">${GEN(s).length ? GEN(s).map(f => `<span class="gen">${esc(snm(who(f)))}</span>`).join(' ') : '<span class="none">—</span>'}</td>`;
         rows += `<tr class="${first ? 'day-start ' : ''}d${di % 2}">${tds}</tr>`;
         first = false;
       });
     });
   });
   const head = staff
-    ? `<th style="width:22mm">${T('day')}</th><th style="width:18mm">${T('time')}</th><th class="r">${T('courses')}</th><th style="width:14.5mm">${T('hall')}</th><th class="r" style="width:34mm">${T('procs')}</th><th style="width:19mm">${T('reserve')}</th>`
+    ? `<th style="width:20mm">${T('day')}</th><th style="width:16mm">${T('time')}</th><th class="r">${T('courses')}</th><th style="width:13mm">${T('hall')}</th><th class="r" style="width:30mm">${T('procs')}</th><th style="width:18mm">${T('reserve')}</th><th style="width:18mm">${T('general')}</th>`
     : `<th style="width:26mm">${T('day')}</th><th style="width:20mm">${T('time')}</th><th class="r">${T('courses')}</th><th style="width:18mm">${T('hall')}</th>`;
   return `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -24117,23 +24125,23 @@ function fullSheets(kind){
 }
 function memberSheet(id, credit = true){
   const w = who(id), ds = memberDuties(id), p = docParts();
-  const nPrc = ds.filter(a => a.role === 'prc').length, nRes = ds.length - nPrc;
+  const nPrc = ds.filter(a => a.role === 'prc').length, nRes = ds.filter(a => a.role === 'res').length, nGen = ds.filter(a => a.role === 'gen').length;
   const rows = ds.map((a, i) => {
     const h = hijri(a.date), prc = a.role === 'prc' && a.group;
-    const crs = prc ? (a.group.courses.length ? a.group.courses.map(c => courseHTML(c)).join('') : '<span class="none">—</span>') : `<span class="none">${T('resNote')}</span>`;
+    const crs = prc ? (a.group.courses.length ? a.group.courses.map(c => courseHTML(c)).join('') : '<span class="none">—</span>') : `<span class="none">${a.role === 'gen' ? T('genNote') : T('resNote')}</span>`;
     const halls = prc && a.group.halls.length ? chipsHTML(a.group.halls, 'hall') : '<span class="none">—</span>';
     const co = prc ? a.group.proctors.filter(x => x !== id).map(x => `<span class="prc">${esc(snm(who(x)))}</span>`).join('') : '';
     return `<tr class="d${i % 2}"><td class="num">${i + 1}</td>
       <td class="c-day" style="border-bottom:1px solid #DCDDEE"><div class="dname" style="font-size:10pt">${docDay(a.date)}</div><div class="dg"><span class="ltr">${greg(a.date)}</span> ${T('ce')}</div>${h ? `<div class="dh"><span class="ltr">${h}</span> ${T('ah')}</div>` : ''}</td>
       <td class="c-time">${timeHTML(a.start, a.end)}</td><td class="c-courses">${crs}</td><td class="c-hall">${halls}</td>
-      <td class="c-role"><span class="role ${a.role}">${a.role === 'prc' ? T('dutyPrc') : T('dutyRes')}</span></td>
+      <td class="c-role"><span class="role ${a.role}">${a.role === 'prc' ? T('dutyPrc') : a.role === 'gen' ? T('dutyGen') : T('dutyRes')}</span></td>
       <td class="c-procs">${co || '<span class="none">—</span>'}</td></tr>`;
   }).join('') || `<tr><td colspan="7" class="empty-note">${T('noDuty')}</td></tr>`;
   const info = [[T('iName'), fnm(w)], [T('iDept'), dpt(w) || '—'], [T('iUser'), w.user || '—'], [T('iSect'), p.sect], [T('iExam'), lang === 'en' ? STR.en.exams[S.meta.exam] : EXAMS[S.meta.exam]], [T('iSem'), p.semyear]];
   return `${paperOpen()}${headHTML({title:T('titleMember'), a:T('memberTag'), b:snm(w)})}
     <div class="info">${info.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
     <table><thead><tr><th style="width:8mm">${T('num')}</th><th style="width:26mm">${T('dayDate')}</th><th style="width:21mm">${T('time')}</th><th class="r">${T('course')}</th><th style="width:15mm">${T('hall')}</th><th style="width:19mm">${T('duty')}</th><th class="r" style="width:33mm">${T('coProc')}</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="sumline">${T('total')}: ${ds.length} <span>(${T('dutyPrcN')}: ${nPrc} · ${T('dutyResN')}: ${nRes})</span></div>
+    <div class="sumline">${T('total')}: ${ds.length} <span>(${T('dutyPrcN')}: ${nPrc} · ${T('dutyResN')}: ${nRes}${nGen ? ` · ${T('dutyGenN')}: ${nGen}` : ''})</span></div>
     ${approvalHTML(S.meta.memberSign)}${footHTML(T('schedOf') + snm(w), credit)}</div>`;
 }
 function membersWithDuty(){ const c = dutyCounts(); return [...c.keys()].filter(id => c.get(id) > 0); }
@@ -24202,32 +24210,32 @@ function exportXLSX(kind){
   const en = lang === 'en', wb = XLSX.utils.book_new();
   wb.Workbook = {Views:[{RTL:!en}]};
   const staff = kind !== 'stu';
-  const h1 = en ? ['Day','Date (CE)','Date (AH)','From','To','Course','Course code','Students','Sections','Halls'].concat(staff ? ['Proctors','Reserve'] : [])
-                : ['اليوم','التاريخ (م)','التاريخ (هـ)','من','إلى','المقرر','رمز المقرر','عدد الطلاب','الشعب','القاعات'].concat(staff ? ['المراقبون','الاحتياطي'] : []);
+  const h1 = en ? ['Day','Date (CE)','Date (AH)','From','To','Course','Course code','Students','Sections','Halls'].concat(staff ? ['Proctors','Reserve','General Proctor'] : [])
+                : ['اليوم','التاريخ (م)','التاريخ (هـ)','من','إلى','المقرر','رمز المقرر','عدد الطلاب','الشعب','القاعات'].concat(staff ? ['المراقبون','الاحتياطي','المراقب العام'] : []);
   const r1 = [h1];
   S.days.forEach(d => d.slots.forEach(s => s.groups.forEach(g => {
     const cs = g.courses.length ? g.courses : [{name:'', nameEn:'', codes:[], count:''}];
     cs.forEach(c => {
       const row = [docDay(d.date), greg(d.date), hijri(d.date), s.start, s.end, cnm(c), (c.codes||[]).join(' / '), c.count === '' ? '' : (isNaN(+c.count) ? c.count : +c.count), (c.sections || []).map((x, i) => `${x.name || (i + 1)}: ${x.count}`).join(' / '), g.halls.join(' / ')];
-      if(staff) row.push(g.proctors.map(p => snm(who(p))).join(' + '), s.reserve ? snm(who(s.reserve)) : '');
+      if(staff) row.push(g.proctors.map(p => snm(who(p))).join(' + '), namesOf(RSV(s)).join(' + '), namesOf(GEN(s)).join(' + '));
       r1.push(row);
     });
   })));
   const w1 = XLSX.utils.aoa_to_sheet(r1);
-  w1['!cols'] = [10,12,12,7,7,34,16,10,24,14,40,14].slice(0, h1.length).map(wch => ({wch}));
+  w1['!cols'] = [10,12,12,7,7,34,16,10,24,14,40,24,24].slice(0, h1.length).map(wch => ({wch}));
   XLSX.utils.book_append_sheet(wb, w1, en ? (staff ? 'Full schedule' : 'Student schedule') : (staff ? 'الجدول الكامل' : 'جدول الطلبة'));
   if(staff){
     const r2 = [en ? ['Member','User code','Department','Day','Date (CE)','Date (AH)','Time','Duty','Courses','Halls','Co-proctors'] : ['العضو','رمز المستخدم','القسم','اليوم','التاريخ (م)','التاريخ (هـ)','الوقت','المهمة','المقررات','القاعات','يشاركه']];
     const ids = membersWithDuty().sort((a, b) => who(a).name.localeCompare(who(b).name, 'ar'));
     ids.forEach(id => memberDuties(id).forEach(a => {
       const prc = a.role === 'prc' && a.group, w = who(id);
-      r2.push([fnm(w), w.user, dpt(w), docDay(a.date), greg(a.date), hijri(a.date), `${a.start} - ${a.end}`, prc ? T('dutyPrc') : T('dutyRes'), prc ? a.group.courses.map(c => cnm(c)).join(' / ') : '', prc ? a.group.halls.join(' / ') : '', prc ? a.group.proctors.filter(p => p !== id).map(p => snm(who(p))).join(' + ') : '']);
+      r2.push([fnm(w), w.user, dpt(w), docDay(a.date), greg(a.date), hijri(a.date), `${a.start} - ${a.end}`, prc ? T('dutyPrc') : a.role === 'gen' ? T('dutyGen') : T('dutyRes'), prc ? a.group.courses.map(c => cnm(c)).join(' / ') : '', prc ? a.group.halls.join(' / ') : '', prc ? a.group.proctors.filter(p => p !== id).map(p => snm(who(p))).join(' + ') : '']);
     }));
     const w2 = XLSX.utils.aoa_to_sheet(r2); w2['!cols'] = [34,14,24,10,12,12,14,10,40,14,34].map(wch => ({wch}));
     XLSX.utils.book_append_sheet(wb, w2, en ? 'Member duties' : 'مهام الأعضاء');
-    const r3 = [en ? ['Member','User code','Department','Proctoring','Reserve','Total'] : ['العضو','رمز المستخدم','القسم','عدد المراقبات','عدد الاحتياطي','الإجمالي']];
-    ids.forEach(id => { const d = memberDuties(id), w = who(id); r3.push([fnm(w), w.user, dpt(w), d.filter(x => x.role === 'prc').length, d.filter(x => x.role === 'res').length, d.length]); });
-    const w3 = XLSX.utils.aoa_to_sheet(r3); w3['!cols'] = [34,14,24,14,14,10].map(wch => ({wch}));
+    const r3 = [en ? ['Member','User code','Department','Proctoring','Reserve','General','Total'] : ['العضو','رمز المستخدم','القسم','عدد المراقبات','عدد الاحتياطي','عدد المراقب العام','الإجمالي']];
+    ids.forEach(id => { const d = memberDuties(id), w = who(id); r3.push([fnm(w), w.user, dpt(w), d.filter(x => x.role === 'prc').length, d.filter(x => x.role === 'res').length, d.filter(x => x.role === 'gen').length, d.length]); });
+    const w3 = XLSX.utils.aoa_to_sheet(r3); w3['!cols'] = [34,14,24,14,14,14,10].map(wch => ({wch}));
     XLSX.utils.book_append_sheet(wb, w3, en ? 'Workload' : 'عبء المراقبة');
   }
   saveFile(docName(staff ? 'staff' : 'stu') + '.xlsx', new Uint8Array(XLSX.write(wb, {bookType:'xlsx', type:'array'})));
@@ -24300,21 +24308,22 @@ async function exportDocx(kind, id){
       ...(kind2 ? [chip('CODE', DX.ind, DX.indL), R_(` ${T('code')}     `, {size:15, color:DX.mut}),
         ...(showCount ? [chip('00', DX.tealT, DX.tealL), R_(` ${T('cnt')}     `, {size:15, color:DX.mut})] : []),
         chip('GF1', 'FFFFFF', DX.teal), R_(` ${T('hall')}     `, {size:15, color:DX.mut}),
-        ...(kind2 === 'staff' ? [R_(` ${T('sampleName')} `, {bold:true, size:14, color:DX.goldT, shading:fillOf(DX.goldL)}), R_(` ${T('reserveFull')}     `, {size:15, color:DX.mut})] : [])] : []),
+        ...(kind2 === 'staff' ? [R_(` ${T('sampleName')} `, {bold:true, size:14, color:DX.goldT, shading:fillOf(DX.goldL)}), R_(` ${T('reserveFull')}     `, {size:15, color:DX.mut}), R_(` ${T('sampleName')} `, {bold:true, size:14, color:DX.ind, shading:fillOf(DX.indL)}), R_(` ${T('generalFull')}     `, {size:15, color:DX.mut})] : [])] : []),
       R_(label, {bold:true, size:16, color:DX.ind})]})
     ]});
 
+  const listParas = (ids, color) => ids.length ? ids.map(f => PC_([R_(snm(who(f)), {bold:true, size:17, color})])) : [PC_([R_('—', {color:DX.mut, bold:true})])];
   const scheduleTable = (days, kind2, showCount) => {
-    const staff = kind2 === 'staff', W = staff ? [1380, 1050, 3370, 780, 2600, 1366] : [1500, 1250, 6296, 1500];
-    const heads = staff ? [T('day'), T('time'), T('courses'), T('hall'), T('procs'), T('reserve')] : [T('day'), T('time'), T('courses'), T('hall')];
+    const staff = kind2 === 'staff', W = staff ? [1300, 950, 3000, 760, 2300, 1118, 1118] : [1500, 1250, 6296, 1500];
+    const heads = staff ? [T('day'), T('time'), T('courses'), T('hall'), T('procs'), T('reserve'), T('general')] : [T('day'), T('time'), T('courses'), T('hall')];
     const rows = [new TableRow({tableHeader:true, cantSplit:true, children:heads.map((t, i) => {
       const left = staff ? (i === 2 || i === 4) : i === 2;
       return cell_([(left ? P_ : PC_)([R_(t, {bold:true, color:'FFFFFF'})])], W[i], DX.indD, {borders:{top:none, bottom:none, left:{style:BorderStyle.SINGLE, size:4, color:'4A4D96'}, right:{style:BorderStyle.SINGLE, size:4, color:'4A4D96'}}});
     })})];
     days.forEach((d, di) => {
       const slots = d.slots, rowsOf = s => Math.max(1, s.groups.length), dayRows = slots.reduce((a, s) => a + rowsOf(s), 0), bg = di % 2 ? DX.alt : 'FFFFFF';
-      const resSpan = new Map();
-      for(let i = 0; i < slots.length;){ let j = i, span = rowsOf(slots[i]); while(j + 1 < slots.length && (slots[j+1].reserve || '') === (slots[i].reserve || '')){ j++; span += rowsOf(slots[j]); } resSpan.set(i, span); i = j + 1; }
+      const spanMap = keyFn => { const m = new Map(); for(let i = 0; i < slots.length;){ let j = i, span = rowsOf(slots[i]); while(j + 1 < slots.length && keyFn(slots[j+1]) === keyFn(slots[i])){ j++; span += rowsOf(slots[j]); } m.set(i, span); i = j + 1; } return m; };
+      const resSpan = spanMap(s => RSV(s).join('|')), genSpan = spanMap(s => GEN(s).join('|'));
       let first = true;
       slots.forEach((s, si) => {
         const gs = s.groups.length ? s.groups : [null];
@@ -24326,7 +24335,8 @@ async function exportDocx(kind, id){
           cells.push(cell_(g ? hallParas(g.halls) : [P_([])], W[3], bg, {borders:top}));
           if(staff){
             cells.push(cell_(g ? procPara(g.proctors.map(p => snm(who(p)))) : [P_([])], W[4], bg, {borders:top}));
-            if(gi === 0 && resSpan.has(si)) cells.push(cell_([PC_([s.reserve ? R_(snm(who(s.reserve)), {bold:true, size:17, color:DX.goldT}) : R_('—', {color:DX.mut, bold:true})])], W[5], DX.goldL, {rowSpan:resSpan.get(si), borders:top}));
+            if(gi === 0 && resSpan.has(si)) cells.push(cell_(listParas(RSV(s), DX.goldT), W[5], DX.goldL, {rowSpan:resSpan.get(si), borders:top}));
+            if(gi === 0 && genSpan.has(si)) cells.push(cell_(listParas(GEN(s), DX.ind), W[6], DX.indL, {rowSpan:genSpan.get(si), borders:top}));
           }
           rows.push(new TableRow({cantSplit:true, children:cells}));
           first = false;
@@ -24338,7 +24348,7 @@ async function exportDocx(kind, id){
 
   const memberBlock = mid => {
     const w = who(mid), ds = memberDuties(mid), p = docParts();
-    const nPrc = ds.filter(a => a.role === 'prc').length, nRes = ds.length - nPrc;
+    const nPrc = ds.filter(a => a.role === 'prc').length, nRes = ds.filter(a => a.role === 'res').length, nGen = ds.filter(a => a.role === 'gen').length;
     const W = [520, 1500, 1150, 3200, 800, 1100, 2276];
     const info = [[T('iName'), fnm(w)], [T('iDept'), dpt(w) || '—'], [T('iUser'), w.user || '—'], [T('iSect'), p.sect], [T('iExam'), EXAMS[S.meta.exam]], [T('iSem'), p.semyear]];
     const iw = [3515, 3515, 3516];
@@ -24352,18 +24362,18 @@ async function exportDocx(kind, id){
         cell_([PC_([R_(String(i + 1), {bold:true, color:DX.ind, ltr:true})])], W[0], DX.indL),
         dayCell(a.date, W[1]),
         timeCell(a.start, a.end, W[2]),
-        cell_(prc ? courseParas(a.group.courses, true) : [P_([R_(T('resNote'), {bold:true, color:DX.mut})])], W[3], bg),
+        cell_(prc ? courseParas(a.group.courses, true) : [P_([R_(a.role === 'gen' ? T('genNote') : T('resNote'), {bold:true, color:DX.mut})])], W[3], bg),
         cell_(prc ? hallParas(a.group.halls) : [PC_([R_('—', {color:DX.mut, bold:true})])], W[4], bg),
-        cell_([PC_([R_(` ${a.role === 'prc' ? T('dutyPrc') : T('dutyRes')} `, {bold:true, size:16, color:a.role === 'prc' ? DX.tealT : DX.goldT, shading:fillOf(a.role === 'prc' ? DX.tealL : DX.goldL)})])], W[5], bg),
+        cell_([PC_([R_(` ${a.role === 'prc' ? T('dutyPrc') : a.role === 'gen' ? T('dutyGen') : T('dutyRes')} `, {bold:true, size:16, color:a.role === 'prc' ? DX.tealT : a.role === 'gen' ? DX.ind : DX.goldT, shading:fillOf(a.role === 'prc' ? DX.tealL : a.role === 'gen' ? DX.indL : DX.goldL)})])], W[5], bg),
         cell_(procPara(prc ? a.group.proctors.filter(x => x !== mid).map(x => snm(who(x))) : []), W[6], bg)]}));
     });
     return [headerBlock({title:T('titleMember'), a:T('memberTag'), b:snm(w)}), spacer(100), tbl_(infoRows, iw), spacer(100), tbl_(rows, W),
-      P_([R_(`${T('total')}: ${ds.length} `, {bold:true, size:18}), R_(`(${T('dutyPrcN')}: ${nPrc} · ${T('dutyResN')}: ${nRes})`, {size:17, color:DX.mut})], {spacing:{before:120, after:160}}), approval(S.meta.memberSign)];
+      P_([R_(`${T('total')}: ${ds.length} `, {bold:true, size:18}), R_(`(${T('dutyPrcN')}: ${nPrc} · ${T('dutyResN')}: ${nRes}${nGen ? ` · ${T('dutyGenN')}: ${nGen}` : ''})`, {size:17, color:DX.mut})], {spacing:{before:120, after:160}}), approval(S.meta.memberSign)];
   };
 
   const roomBlock = (h, k2) => {
-    const staff = k2 === 'rprc', ss = roomSessions(h), W = staff ? [1380, 1050, 3500, 3200, 1416] : [1700, 1300, 7546];
-    const heads = staff ? [T('day'), T('time'), T('courses'), T('procs'), T('reserve')] : [T('day'), T('time'), T('courses')];
+    const staff = k2 === 'rprc', ss = roomSessions(h), W = staff ? [1300, 950, 3100, 2800, 1198, 1198] : [1700, 1300, 7546];
+    const heads = staff ? [T('day'), T('time'), T('courses'), T('procs'), T('reserve'), T('general')] : [T('day'), T('time'), T('courses')];
     const rows = [new TableRow({tableHeader:true, cantSplit:true, children:heads.map((t, i) => cell_([((i === 2 || (staff && i === 3)) ? P_ : PC_)([R_(t, {bold:true, color:'FFFFFF'})])], W[i], DX.indD, {borders:{top:none, bottom:none, left:{style:BorderStyle.SINGLE, size:4, color:'4A4D96'}, right:{style:BorderStyle.SINGLE, size:4, color:'4A4D96'}}}))})];
     const byDay = []; ss.forEach(x => { let g = byDay.find(b => b.day === x.day); if(!g){ g = {day:x.day, items:[]}; byDay.push(g); } g.items.push(x); });
     byDay.forEach((b, di) => b.items.forEach((x, i) => {
@@ -24374,7 +24384,8 @@ async function exportDocx(kind, id){
       cells.push(cell_([...courseParas(x.group.courses, true), ...(others.length ? [P_([R_(tt('تشترك مع: ', 'Shared with: ') + others.join(tt('، ', ', ')), {size:14, color:DX.mut})], {spacing:{before:40, after:0}})] : [])], W[2], bg, {borders:top}));
       if(staff){
         cells.push(cell_(procPara(x.group.proctors.map(p => snm(who(p)))), W[3], bg, {borders:top}));
-        cells.push(cell_([PC_([x.slot.reserve ? R_(snm(who(x.slot.reserve)), {bold:true, size:17, color:DX.goldT}) : R_('—', {color:DX.mut, bold:true})])], W[4], DX.goldL, {borders:top}));
+        cells.push(cell_(listParas(RSV(x.slot), DX.goldT), W[4], DX.goldL, {borders:top}));
+        cells.push(cell_(listParas(GEN(x.slot), DX.ind), W[5], DX.indL, {borders:top}));
       }
       rows.push(new TableRow({cantSplit:true, children:cells}));
     }));
@@ -24390,7 +24401,8 @@ async function exportDocx(kind, id){
     let n = 0; const tot = {c:0, p:0, a:0, d:0, any:false};
     dailySlots(day).forEach(s => {
       rows.push(new TableRow({cantSplit:true, children:[cell_([P_([R_(T('period') + ': ', {bold:true, color:DX.tealT}), R_(`${s.start} – ${s.end}`, {ltr:true, bold:true, color:DX.tealT}),
-        ...(s.reserve ? [R_('     ' + T('reserve') + ': ', {bold:true, color:DX.goldT}), R_(snm(who(s.reserve)), {bold:true}), sigRun()] : [])])], TOTAL, DX.tealL, {columnSpan:8, borders:{top:thick}})]}));
+        ...RSV(s).flatMap(f => [R_('     ' + T('reserve') + ': ', {bold:true, color:DX.goldT}), R_(snm(who(f)), {bold:true}), sigRun()]),
+        ...GEN(s).flatMap(f => [R_('     ' + T('general') + ': ', {bold:true, color:DX.ind}), R_(snm(who(f)), {bold:true}), sigRun()])])], TOTAL, DX.tealL, {columnSpan:8, borders:{top:thick}})]}));
       s.groups.forEach(g => {
         const cs = g.courses.length ? g.courses : [{name:'', nameEn:'', codes:[], count:'', att:{p:'', a:'', d:''}}];
         cs.forEach((c, i) => {
@@ -24438,8 +24450,8 @@ async function exportDocx(kind, id){
     const cRows = st.rows.map((r, i) => [i + 1, (r.c.codes || []).join(' / '), cnm(r.c) || '—', `${docDay(r.d.date)} ${greg(r.d.date)}`, `${r.s.start}-${r.s.end}`, r.g.halls.join(' / '), r.c.count, r.p ?? '', r.a ?? '', r.dd ?? '', r.entered && r.reg !== null ? ((r.p || 0) + (r.a || 0) + (r.dd || 0) === r.reg ? '✓' : '⚠') : '']);
     const s2 = [secTitle(T('rCourses')), dataTable([T('num'), T('code'), T('course'), T('day'), T('time'), T('hall'), T('regd'), T('present'), T('absent'), T('deprived'), ''], cRows, [4, 11, 22, 15, 10, 9, 7, 8, 8, 9, 4], [2])];
     const hRows = st.halls.map(x => [x.h, x.sessions, x.days, x.students]);
-    const wRows = st.members.map((x, i) => [i + 1, snm(x.w), dpt(x.w) || '', x.prc, x.res, x.total]);
-    const dpRows = st.depts.map(x => [lang === 'en' ? (DEPT_EN[x.deptRaw] || x.dept) : x.dept, x.members, x.prc, x.res, x.total]);
+    const wRows = st.members.map((x, i) => [i + 1, snm(x.w), dpt(x.w) || '', x.prc, x.res, x.gen, x.total]);
+    const dpRows = st.depts.map(x => [lang === 'en' ? (DEPT_EN[x.deptRaw] || x.dept) : x.dept, x.members, x.prc, x.res, x.gen, x.total]);
     const obsP = reportObs(st).map(o => P_([R_((o.lv === 'ok' ? '✓ ' : o.lv === 'warn' ? '! ' : '⚠ ') + o.t, {size:17, color:o.lv === 'ok' ? '157F5B' : o.lv === 'warn' ? 'B54708' : 'B42318'})], {spacing:{before:50, after:50}, shading:fillOf(o.lv === 'ok' ? 'E6F6EF' : o.lv === 'warn' ? 'FFF4E5' : 'FEECEA')}));
     const notesT = tbl_([new TableRow({cantSplit:true, height:{value:1100, rule:HeightRule.ATLEAST}, children:[cell_((m.reportNotes || '').trim() ? (m.reportNotes || '').trim().split('\n').map(l => P_([R_(l, {size:18})])) : [P_([])], TOTAL, 'FFFFFF')]})], [TOTAL]);
     const sw = [3515, 3515, 3516], blank = () => P_([], {spacing:{before:200, after:0}, border:{bottom:{style:BorderStyle.DOTTED, size:6, color:'8A8CB8', space:1}}});
@@ -24450,9 +24462,9 @@ async function exportDocx(kind, id){
       bx(sw[1], T('apBy'), [P_([R_(p.apName || '', {bold:true, size:20})], {spacing:{before:60}}), P_([R_(p.apTitle || ' ', {size:16, color:DX.mut})]), ...(p.apName ? [] : [blank()]), sigLine()]),
       bx(sw[2], T('apDate'), validIso(m.approvalDate) ? [P_([R_(`${greg(m.approvalDate)} ${T('ce')}`.trim(), {bold:true, size:20})], {spacing:{before:60}}), P_([R_(hijri(m.approvalDate) ? `${hijri(m.approvalDate)} ${T('ah')}` : ' ', {size:16, color:DX.mut})])] : [blank()])]})], sw);
     const s3 = [secTitle(T('rHalls')), dataTable([T('hall'), T('rSessions'), T('kDays'), T('kStudents')], hRows, [10, 10, 10, 10]), secTitle(T('rWork')),
-      P_([R_(`${T('rWorkSum')}: ${tt('المتوسط', 'average')} ${st.avg.toFixed(1)} · ${tt('الأدنى', 'min')} ${st.min} · ${tt('الأعلى', 'max')} ${st.max} · ${T('kProctors')}: ${st.nProctors} · ${tt('احتياطي', 'reserve')}: ${st.nReserves}`, {size:16, color:DX.mut})], {spacing:{after:80}}),
-      dataTable([T('num'), T('iName'), T('iDept'), T('dutyPrc'), T('dutyRes'), T('grand')], wRows, [5, 22, 26, 10, 10, 10], [1, 2]),
-      secTitle(T('rDept')), dataTable([T('iDept'), T('rMembers'), T('dutyPrc'), T('dutyRes'), T('grand')], dpRows, [30, 12, 12, 12, 12], [0]),
+      P_([R_(`${T('rWorkSum')}: ${tt('المتوسط', 'average')} ${st.avg.toFixed(1)} · ${tt('الأدنى', 'min')} ${st.min} · ${tt('الأعلى', 'max')} ${st.max} · ${T('kProctors')}: ${st.nProctors} · ${tt('احتياطي', 'reserve')}: ${st.nReserves} · ${tt('مراقب عام', 'general')}: ${st.nGenerals}`, {size:16, color:DX.mut})], {spacing:{after:80}}),
+      dataTable([T('num'), T('iName'), T('iDept'), T('dutyPrc'), T('dutyRes'), T('dutyGen'), T('grand')], wRows, [5, 22, 24, 9, 9, 9, 10], [1, 2]),
+      secTitle(T('rDept')), dataTable([T('iDept'), T('rMembers'), T('dutyPrc'), T('dutyRes'), T('dutyGen'), T('grand')], dpRows, [28, 11, 11, 11, 11, 11], [0]),
       secTitle(T('rObs')), ...obsP, secTitle(T('rNotes')), notesT, spacer(160), sigT];
     return {s1, s2, s3};
   };
@@ -24675,7 +24687,7 @@ function rSetup(v){
 /* ---- ٢ بناء الجدول ---- */
 const newCourse = () => ({id:uid(), name:'', nameEn:'', codes:[], count:'', sections:[], att:{p:'', a:'', d:''}});
 const newGroup = () => ({id:uid(), halls:[], proctors:[], courses:[newCourse()]});
-const newSlot = () => ({id:uid(), start:'12:00', end:'13:00', reserve:null, groups:[newGroup()]});
+const newSlot = () => ({id:uid(), start:'12:00', end:'13:00', reserves:[], general:[], groups:[newGroup()]});
 function allCourseNames(){
   const set = new Set(Object.keys(bank));
   lib.forEach(r => r.days.forEach(d => d.slots.forEach(s => s.groups.forEach(g => g.courses.forEach(c => c.name && set.add(c.name))))));
@@ -24715,14 +24727,17 @@ function groupHTML(d, s, g){
     <button class="x" type="button" data-a="del-group" title="حذف المجموعة" aria-label="حذف المجموعة">🗑</button></div>`;
 }
 function slotHTML(d, s){
-  const rs = s.reserve ? who(s.reserve) : null;
+  const chipsOf = (ids, a, cls, lbl) => ids.map(f => { const w = who(f); return `<span class="chip ${cls}" title="${esc(fnm(w))}">${esc(snm(w))}<button type="button" data-a="${a}" data-id="${esc(f)}" aria-label="${lbl} ${esc(snm(w))}">×</button></span>`; }).join('');
   return `<div class="slot" data-slot="${s.id}">
     <div class="slot-h">
       <label>من <input class="inp" type="time" data-f="start" value="${esc(s.start)}"></label>
       <label>إلى <input class="inp" type="time" data-f="end" value="${esc(s.end)}"></label>
-      <span class="row" style="gap:6px"><b style="font-size:13.5px">الاحتياطي:</b>
-        ${rs ? `<span class="chip res">${esc(snm(rs))}<button type="button" data-a="rm-reserve" aria-label="إزالة الاحتياطي">×</button></span>` : ''}
-        <button class="btn ghost sm" type="button" data-a="pick-reserve">${rs ? 'تغيير' : 'اختيار'}</button></span>
+      <span class="row" style="gap:6px;flex-wrap:wrap"><b style="font-size:13.5px">الاحتياطي:</b>
+        ${chipsOf(RSV(s), 'rm-reserve', 'res', 'إزالة')}
+        <button class="btn ghost sm" type="button" data-a="pick-reserve">${RSV(s).length ? 'تعديل' : 'اختيار'}</button></span>
+      <span class="row" style="gap:6px;flex-wrap:wrap"><b style="font-size:13.5px">المراقب العام:</b>
+        ${chipsOf(GEN(s), 'rm-general', 'gen', 'إزالة')}
+        <button class="btn ghost sm" type="button" data-a="pick-general">${GEN(s).length ? 'تعديل' : 'اختيار'}</button></span>
       <span style="flex:1"></span><button class="btn ghost sm" type="button" data-a="del-slot">حذف الفترة</button></div>
     ${s.groups.map(g => groupHTML(d, s, g)).join('')}
     <div style="padding:10px 14px;border-top:1px dashed var(--line)"><button class="add-link" type="button" data-a="add-group">+ إضافة قاعة أو مجموعة</button></div></div>`;
@@ -24764,7 +24779,7 @@ function busyFor(date, start, end, unit){
   if(!validIso(date)) return m;
   collect().forEach(a => {
     if(a.date === date && a.unit !== unit && overlap(a.start, a.end, start, end) && !m.has(a.fid))
-      m.set(a.fid, `${a.role === 'res' ? tt('احتياطي', 'reserve') : tt('مراقب', 'proctor')} ${a.start}–${a.end}${a.group && a.group.halls.length ? ' · ' + a.group.halls.join(tt('، ', ', ')) : ''}`);
+      m.set(a.fid, `${a.role === 'res' ? tt('احتياطي', 'reserve') : a.role === 'gen' ? tt('مراقب عام', 'general proctor') : tt('مراقب', 'proctor')} ${a.start}–${a.end}${a.group && a.group.halls.length ? ' · ' + a.group.halls.join(tt('، ', ', ')) : ''}`);
   });
   return m;
 }
@@ -24896,12 +24911,13 @@ function roomTable(h, kind){
     tds += `<td class="c-courses">${x.group.courses.length ? x.group.courses.map(c => courseHTML(c, true)).join('') : '<span class="none">—</span>'}${others.length ? `<div class="shared">${tt('تشترك مع: ', 'Shared with: ')}<span class="ltr">${esc(others.join(', '))}</span></div>` : ''}</td>`;
     if(staff){
       tds += `<td class="c-procs">${x.group.proctors.length ? x.group.proctors.map(p => `<span class="prc">${esc(snm(who(p)))}</span>`).join('') : '<span class="none">—</span>'}</td>`;
-      tds += `<td class="c-res">${x.slot.reserve ? `<span class="res">${esc(snm(who(x.slot.reserve)))}</span>` : '<span class="none">—</span>'}</td>`;
+      tds += `<td class="c-res">${RSV(x.slot).length ? RSV(x.slot).map(f => `<span class="res">${esc(snm(who(f)))}</span>`).join(' ') : '<span class="none">—</span>'}</td>`;
+      tds += `<td class="c-gen">${GEN(x.slot).length ? GEN(x.slot).map(f => `<span class="gen">${esc(snm(who(f)))}</span>`).join(' ') : '<span class="none">—</span>'}</td>`;
     }
     rows += `<tr class="${i === 0 ? 'day-start ' : ''}d${di % 2}">${tds}</tr>`;
   }));
   const head = staff
-    ? `<th style="width:24mm">${T('day')}</th><th style="width:19mm">${T('time')}</th><th class="r">${T('courses')}</th><th class="r" style="width:46mm">${T('procs')}</th><th style="width:22mm">${T('reserve')}</th>`
+    ? `<th style="width:22mm">${T('day')}</th><th style="width:17mm">${T('time')}</th><th class="r">${T('courses')}</th><th class="r" style="width:38mm">${T('procs')}</th><th style="width:20mm">${T('reserve')}</th><th style="width:20mm">${T('general')}</th>`
     : `<th style="width:28mm">${T('day')}</th><th style="width:22mm">${T('time')}</th><th class="r">${T('courses')}</th>`;
   return `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -24947,7 +24963,7 @@ function dailyTable(d){
   let n = 0, rows = '';
   const tot = {c:0, p:0, a:0, d:0, any:false};
   dailySlots(d).forEach(s => {
-    rows += `<tr class="slot-row"><td colspan="8"><b>${T('period')}</b> <span class="ltr">${esc(s.start || '—')} – ${esc(s.end || '—')}</span>${s.reserve ? ` &nbsp;·&nbsp; <b>${T('reserve')}:</b> ${esc(snm(who(s.reserve)))}<span class="sigln inl"></span>` : ''}</td></tr>`;
+    rows += `<tr class="slot-row"><td colspan="8"><b>${T('period')}</b> <span class="ltr">${esc(s.start || '—')} – ${esc(s.end || '—')}</span>${RSV(s).map(f => ` &nbsp;·&nbsp; <b>${T('reserve')}:</b> ${esc(snm(who(f)))}<span class="sigln inl"></span>`).join('')}${GEN(s).map(f => ` &nbsp;·&nbsp; <b>${T('general')}:</b> ${esc(snm(who(f)))}<span class="sigln inl"></span>`).join('')}</td></tr>`;
     s.groups.forEach(g => {
       const cs = g.courses.length ? g.courses : [{name:'', nameEn:'', codes:[], count:'', att:{p:'', a:'', d:''}}];
       cs.forEach((c, i) => {
@@ -25032,7 +25048,7 @@ function reportStats(){
   st.daily = days.map(d => {
     const rs = rows.filter(r => r.d === d), en = rs.filter(r => r.entered);
     const halls = new Set(), pr = new Set();
-    d.slots.forEach(s => { if(s.reserve) pr.add(s.reserve); s.groups.forEach(g => { g.halls.forEach(h => halls.add(h)); g.proctors.forEach(p => pr.add(p)); }); });
+    d.slots.forEach(s => { RSV(s).forEach(f => pr.add(f)); GEN(s).forEach(f => pr.add(f)); s.groups.forEach(g => { g.halls.forEach(h => halls.add(h)); g.proctors.forEach(p => pr.add(p)); }); });
     const regE = en.reduce((a, r) => a + (r.reg || 0), 0), P = en.reduce((a, r) => a + (r.p || 0), 0);
     return {d, courses:rs.length, periods:d.slots.length, halls:halls.size, reg:rs.reduce((a, r) => a + (r.reg || 0), 0), entered:en.length,
       P:en.reduce((a, r) => a + (r.p || 0), 0), A:en.reduce((a, r) => a + (r.a || 0), 0), D:en.reduce((a, r) => a + (r.dd || 0), 0), rate:pctOf(P, regE), staff:pr.size};
@@ -25045,18 +25061,19 @@ function reportStats(){
   });
   // عبء المراقبة
   const col = collect(), mm = new Map();
-  col.forEach(a => { const m = mm.get(a.fid) || {id:a.fid, prc:0, res:0}; if(a.role === 'prc') m.prc++; else m.res++; mm.set(a.fid, m); });
-  st.members = [...mm.values()].map(m => Object.assign(m, {total:m.prc + m.res, w:who(m.id)})).sort((a, b) => b.total - a.total || a.w.name.localeCompare(b.w.name, 'ar'));
-  st.prcDuties = col.filter(a => a.role === 'prc').length; st.resDuties = col.length - st.prcDuties;
-  st.nProctors = st.members.filter(m => m.prc > 0).length; st.nReserves = st.members.filter(m => m.res > 0).length;
+  col.forEach(a => { const m = mm.get(a.fid) || {id:a.fid, prc:0, res:0, gen:0}; if(a.role === 'prc') m.prc++; else if(a.role === 'gen') m.gen++; else m.res++; mm.set(a.fid, m); });
+  st.members = [...mm.values()].map(m => Object.assign(m, {total:m.prc + m.res + m.gen, w:who(m.id)})).sort((a, b) => b.total - a.total || a.w.name.localeCompare(b.w.name, 'ar'));
+  st.prcDuties = col.filter(a => a.role === 'prc').length; st.resDuties = col.filter(a => a.role === 'res').length; st.genDuties = col.filter(a => a.role === 'gen').length;
+  st.nProctors = st.members.filter(m => m.prc > 0).length; st.nReserves = st.members.filter(m => m.res > 0).length; st.nGenerals = st.members.filter(m => m.gen > 0).length;
   const tots = st.members.map(m => m.total);
   st.avg = tots.length ? tots.reduce((a, b) => a + b, 0) / tots.length : 0; st.max = tots.length ? Math.max(...tots) : 0; st.min = tots.length ? Math.min(...tots) : 0;
   st.unassigned = faculty.filter(f => f.gender === secGender() && !mm.has(f.id)).length;
   // أقسام
   const dm = new Map();
-  st.members.forEach(m => { const k = m.w.dept || tt('غير محدد', 'Unspecified'); const x = dm.get(k) || {dept:k, deptRaw:m.w.dept, members:0, prc:0, res:0}; x.members++; x.prc += m.prc; x.res += m.res; dm.set(k, x); });
-  st.depts = [...dm.values()].map(x => Object.assign(x, {total:x.prc + x.res})).sort((a, b) => b.total - a.total);
-  st.noReserve = days.reduce((a, d) => a + d.slots.filter(s => !s.reserve).length, 0);
+  st.members.forEach(m => { const k = m.w.dept || tt('غير محدد', 'Unspecified'); const x = dm.get(k) || {dept:k, deptRaw:m.w.dept, members:0, prc:0, res:0, gen:0}; x.members++; x.prc += m.prc; x.res += m.res; x.gen += m.gen; dm.set(k, x); });
+  st.depts = [...dm.values()].map(x => Object.assign(x, {total:x.prc + x.res + x.gen})).sort((a, b) => b.total - a.total);
+  st.noReserve = days.reduce((a, d) => a + d.slots.filter(s => !RSV(s).length).length, 0);
+  st.noGeneral = days.reduce((a, d) => a + d.slots.filter(s => !GEN(s).length).length, 0);
   st.noProctor = rows.filter(r => !r.g.proctors.length).length;
   return st;
 }
@@ -25075,6 +25092,7 @@ function reportObs(st){
   }
   if(st.noProctor) add('warn', `${st.noProctor} مقرر بلا مراقب.`, `${st.noProctor} course(s) have no proctor.`);
   if(st.noReserve) add('warn', `${st.noReserve} فترة بلا مراقب احتياطي.`, `${st.noReserve} period(s) have no reserve proctor.`);
+  if(st.noGeneral) add('warn', `${st.noGeneral} فترة بلا مراقب عام.`, `${st.noGeneral} period(s) have no general proctor.`);
   if(st.members.length > 1){
     const hi = st.members[0], lo = st.members[st.members.length - 1], gap = st.max - st.min;
     add(gap > 2 ? 'warn' : 'ok', `أعلى عبء: ${snm(hi.w)} (${hi.total} مهمة)، وأدنى عبء: ${snm(lo.w)} (${lo.total}). الفارق ${gap}.`, `Highest load: ${snm(hi.w)} (${hi.total} duties); lowest: ${snm(lo.w)} (${lo.total}). Gap: ${gap}.`);
@@ -25124,16 +25142,16 @@ function reportSheets(){
   const maxSes = Math.max(1, ...st.halls.map(x => x.sessions));
   const hallRows = st.halls.map(x => `<tr><td class="ltr-c"><b>${esc(x.h)}</b></td><td>${x.sessions}${barHTML(x.sessions, maxSes)}</td><td>${x.days}</td><td>${x.students}</td></tr>`).join('');
   const maxTot = Math.max(1, st.max);
-  const workRows = st.members.map((x, i) => `<tr><td>${i + 1}</td><td class="l">${esc(snm(x.w))}</td><td class="l">${esc(dpt(x.w) || '')}</td><td>${x.prc}</td><td>${x.res}</td><td>${x.total}${barHTML(x.total, maxTot, '#3F4296')}</td></tr>`).join('');
-  const deptRows = st.depts.map(x => `<tr><td class="l">${esc(lang === 'en' ? (DEPT_EN[x.deptRaw] || x.dept) : x.dept)}</td><td>${x.members}</td><td>${x.prc}</td><td>${x.res}</td><td>${x.total}</td></tr>`).join('');
+  const workRows = st.members.map((x, i) => `<tr><td>${i + 1}</td><td class="l">${esc(snm(x.w))}</td><td class="l">${esc(dpt(x.w) || '')}</td><td>${x.prc}</td><td>${x.res}</td><td>${x.gen}</td><td>${x.total}${barHTML(x.total, maxTot, '#3F4296')}</td></tr>`).join('');
+  const deptRows = st.depts.map(x => `<tr><td class="l">${esc(lang === 'en' ? (DEPT_EN[x.deptRaw] || x.dept) : x.dept)}</td><td>${x.members}</td><td>${x.prc}</td><td>${x.res}</td><td>${x.gen}</td><td>${x.total}</td></tr>`).join('');
   const obs = reportObs(st).map(o => `<div class="obs ${o.lv}"><span>${o.lv === 'ok' ? '✓' : o.lv === 'warn' ? '!' : '⚠'}</span><span>${esc(o.t)}</span></div>`).join('');
   const notes = (m.reportNotes || '').trim();
   const sigs = reportSigHTML();
   const page3 = `${paperOpen()}
     ${secHTML(T('rHalls'))}<table class="st"><thead><tr><th>${T('hall')}</th><th style="width:48mm">${T('rSessions')}</th><th>${T('kDays')}</th><th>${T('kStudents')}${st.halls.some(x => x.shared) ? ' *' : ''}</th></tr></thead><tbody>${hallRows}</tbody></table>${st.halls.some(x => x.shared) ? `<div class="shared">* ${T('rSharedNote')}</div>` : ''}
-    ${secHTML(T('rWork'))}<div class="shared" style="margin:-1mm 0 1.6mm">${T('rWorkSum')}: ${tt('المتوسط', 'average')} <b>${st.avg.toFixed(1)}</b> · ${tt('الأدنى', 'min')} <b>${st.min}</b> · ${tt('الأعلى', 'max')} <b>${st.max}</b> · ${T('kProctors')}: <b>${st.nProctors}</b> · ${tt('احتياطي', 'reserve')}: <b>${st.nReserves}</b></div>
-    <table class="st"><thead><tr><th style="width:7mm">${T('num')}</th><th class="r" style="width:36mm">${T('iName')}</th><th class="r">${T('iDept')}</th><th style="width:16mm">${T('dutyPrc')}</th><th style="width:16mm">${T('dutyRes')}</th><th style="width:34mm">${T('grand')}</th></tr></thead><tbody>${workRows}</tbody></table>
-    ${secHTML(T('rDept'))}<table class="st"><thead><tr><th class="r">${T('iDept')}</th><th style="width:20mm">${T('rMembers')}</th><th style="width:20mm">${T('dutyPrc')}</th><th style="width:20mm">${T('dutyRes')}</th><th style="width:20mm">${T('grand')}</th></tr></thead><tbody>${deptRows}</tbody></table>
+    ${secHTML(T('rWork'))}<div class="shared" style="margin:-1mm 0 1.6mm">${T('rWorkSum')}: ${tt('المتوسط', 'average')} <b>${st.avg.toFixed(1)}</b> · ${tt('الأدنى', 'min')} <b>${st.min}</b> · ${tt('الأعلى', 'max')} <b>${st.max}</b> · ${T('kProctors')}: <b>${st.nProctors}</b> · ${tt('احتياطي', 'reserve')}: <b>${st.nReserves}</b> · ${tt('مراقب عام', 'general')}: <b>${st.nGenerals}</b></div>
+    <table class="st"><thead><tr><th style="width:7mm">${T('num')}</th><th class="r" style="width:36mm">${T('iName')}</th><th class="r">${T('iDept')}</th><th style="width:16mm">${T('dutyPrc')}</th><th style="width:15mm">${T('dutyRes')}</th><th style="width:15mm">${T('dutyGen')}</th><th style="width:30mm">${T('grand')}</th></tr></thead><tbody>${workRows}</tbody></table>
+    ${secHTML(T('rDept'))}<table class="st"><thead><tr><th class="r">${T('iDept')}</th><th style="width:20mm">${T('rMembers')}</th><th style="width:20mm">${T('dutyPrc')}</th><th style="width:18mm">${T('dutyRes')}</th><th style="width:18mm">${T('dutyGen')}</th><th style="width:18mm">${T('grand')}</th></tr></thead><tbody>${deptRows}</tbody></table>
     ${secHTML(T('rObs'))}${obs}
     ${secHTML(T('rNotes'))}<div class="notesfree">${notes ? esc(notes) : ''}</div>
     ${sigs}${footHTML(T('titleReport') + ' · 3', false)}</div>`;
@@ -25168,15 +25186,15 @@ function exportReportXLSX(){
   const p = docParts(), rg = reportRange(st);
   add(T('rKey').slice(0, 30), [[T('titleReport'), ''], [T('iExam'), EXAMS[S.meta.exam]], [T('iSem'), p.semyear], [T('iSect'), p.sect], [T('rFrom'), greg(rg.a) + ' / ' + rg.ha], [T('rTo'), greg(rg.b) + ' / ' + rg.hb], ['', ''],
     [T('kDays'), st.nDays], [T('kPeriods'), st.nPeriods], [T('kCourses'), st.nCourses], [tt('مقررات مختلفة', 'Distinct courses'), st.distinct], [T('kHalls'), st.halls.length], [T('kStudents'), st.reg], [T('kProctors'), st.nProctors], [tt('احتياطي', 'Reserve'), st.nReserves],
-    [tt('تكليفات المراقبة', 'Proctoring duties'), st.prcDuties], [tt('تكليفات الاحتياطي', 'Reserve duties'), st.resDuties], ['', ''],
+    [tt('تكليفات المراقبة', 'Proctoring duties'), st.prcDuties], [tt('تكليفات الاحتياطي', 'Reserve duties'), st.resDuties], [tt('تكليفات المراقب العام', 'General proctor duties'), st.genDuties], ['', ''],
     [T('present'), st.entN ? st.P : ''], [T('absent'), st.entN ? st.A : ''], [T('deprived'), st.entN ? st.D : ''], [T('kRate'), st.entN ? fmtPct(st.rateP) : ''], [T('rCover'), `${st.entN} / ${st.nCourses}`]], [34, 44]);
   add(T('rDaily').slice(0, 30), [[T('day'), tt('التاريخ (م)', 'Date (CE)'), tt('التاريخ (هـ)', 'Date (AH)'), T('kCourses'), T('kPeriods'), T('kHalls'), T('kStudents'), T('present'), T('absent'), T('deprived'), T('kRate'), T('kProctors')],
     ...st.daily.map(x => [docDay(x.d.date), greg(x.d.date), hijri(x.d.date), x.courses, x.periods, x.halls, x.reg, x.entered ? x.P : '', x.entered ? x.A : '', x.entered ? x.D : '', x.entered ? fmtPct(x.rate) : '', x.staff])], [12, 12, 12, 10, 10, 10, 14, 10, 10, 10, 12, 12]);
   add(T('rCourses').slice(0, 30), [[T('code'), T('course'), T('day'), tt('التاريخ (م)', 'Date (CE)'), T('time'), T('hall'), T('regd'), T('present'), T('absent'), T('deprived')],
     ...st.rows.map(r => [(r.c.codes || []).join(' / '), cnm(r.c), docDay(r.d.date), greg(r.d.date), `${r.s.start} - ${r.s.end}`, r.g.halls.join(' / '), r.reg ?? r.c.count, r.p ?? '', r.a ?? '', r.dd ?? ''])], [16, 36, 10, 12, 14, 12, 10, 10, 10, 10]);
   add(T('rHalls').slice(0, 30), [[T('hall'), T('rSessions'), T('kDays'), T('kStudents')], ...st.halls.map(x => [x.h, x.sessions, x.days, x.students])], [12, 14, 10, 14]);
-  add(T('rWork').slice(0, 30), [[T('iName'), T('iUser'), T('iDept'), T('dutyPrc'), T('dutyRes'), T('grand')], ...st.members.map(x => [fnm(x.w), x.w.user || '', dpt(x.w), x.prc, x.res, x.total])], [34, 12, 26, 12, 12, 10]);
-  add(T('rDept').slice(0, 30), [[T('iDept'), T('rMembers'), T('dutyPrc'), T('dutyRes'), T('grand')], ...st.depts.map(x => [lang === 'en' ? (DEPT_EN[x.deptRaw] || x.dept) : x.dept, x.members, x.prc, x.res, x.total])], [30, 12, 12, 12, 10]);
+  add(T('rWork').slice(0, 30), [[T('iName'), T('iUser'), T('iDept'), T('dutyPrc'), T('dutyRes'), T('dutyGen'), T('grand')], ...st.members.map(x => [fnm(x.w), x.w.user || '', dpt(x.w), x.prc, x.res, x.gen, x.total])], [34, 12, 26, 12, 12, 12, 10]);
+  add(T('rDept').slice(0, 30), [[T('iDept'), T('rMembers'), T('dutyPrc'), T('dutyRes'), T('dutyGen'), T('grand')], ...st.depts.map(x => [lang === 'en' ? (DEPT_EN[x.deptRaw] || x.dept) : x.dept, x.members, x.prc, x.res, x.gen, x.total])], [30, 12, 12, 12, 12, 10]);
   add(T('rObs').slice(0, 30), [[T('rObs')], ...reportObs(st).map(o => [o.t]), [''], [T('rNotes')], [S.meta.reportNotes || '']], [110]);
   saveFile(docName('report') + '.xlsx', new Uint8Array(XLSX.write(wb, {bookType:'xlsx', type:'array'})));
 }
@@ -25189,7 +25207,7 @@ function homeData(){
   const noHall = groups.filter(x => !x.g.halls.length).length;
   const noCourse = groups.filter(x => !x.g.courses.some(c => c.name)).length;
   const noProc = groups.filter(x => !x.g.proctors.length).length;
-  const noRes = slots.filter(x => !x.s.reserve).length;
+  const noRes = slots.filter(x => !RSV(x.s).length).length, noGen = slots.filter(x => !GEN(x.s).length).length;
   const noCount = st.rows.filter(r => r.reg === null).length;
   const hasDays = st.nDays > 0;
   const n = (ar, en, k) => tt(`${k} ${ar}`, `${k} ${en}`);
@@ -25200,6 +25218,7 @@ function homeData(){
     {ok:hasDays && !noCount, t:tt('أعداد الطلاب', 'Student numbers'), d:!hasDays ? '' : noCount ? tt(`${noCount} مقرر بلا عدد طلاب`, `${noCount} course(s) without student numbers`) : tt(`${st.reg} طالباً مسجلاً`, `${st.reg} registered students`), go:'builder'},
     {ok:hasDays && !noProc, t:tt('تكليف المراقبين', 'Proctor assignment'), d:!hasDays ? '' : noProc ? tt(`${noProc} مجموعة بلا مراقب`, `${noProc} group(s) without proctor`) : tt(`${st.nProctors} مراقباً`, `${st.nProctors} proctors`), go:'builder'},
     {ok:hasDays && !noRes, t:tt('المراقب الاحتياطي', 'Reserve proctors'), d:!hasDays ? '' : noRes ? tt(`${noRes} فترة بلا احتياطي`, `${noRes} period(s) without reserve`) : tt('كل الفترات لها احتياطي', 'Every period has a reserve'), go:'builder'},
+    {ok:hasDays && !noGen, t:tt('المراقب العام', 'General proctor'), d:!hasDays ? '' : noGen ? tt(`${noGen} فترة بلا مراقب عام`, `${noGen} period(s) without general proctor`) : tt('كل الفترات لها مراقب عام', 'Every period has a general proctor'), go:'builder'},
     {ok:hasDays && errN === 0, t:tt('خلو الجدول من التعارضات', 'No conflicts in the schedule'), d:!hasDays ? '' : errN ? tt(`${errN} تعارض يحتاج معالجة`, `${errN} conflict(s) to resolve`) : tt('لا توجد تعارضات', 'No conflicts'), go:'builder'}
   ];
   const pct = Math.round(steps.filter(s => s.ok).length * 100 / steps.length);
@@ -25345,7 +25364,7 @@ function mountCreate(root, close){
     let note = '';
     if(s){
       const d0 = first(s), st = q('#c-start').value, delta = d0 && validIso(st) ? diffDays(st, d0) : 0, cp = q('#c-prc').checked;
-      rec.days = clone(s.days).map(d => ({id:uid(), date:validIso(d.date) ? isoOf(addDays(pd(d.date), delta)) : d.date, slots:d.slots.map(sl => ({id:uid(), start:sl.start, end:sl.end, reserve:cp ? sl.reserve : null, groups:sl.groups.map(g => ({id:uid(), halls:g.halls.slice(), proctors:cp ? g.proctors.slice() : [], courses:g.courses.map(c => Object.assign({}, c, {id:uid(), att:{p:'', a:'', d:''}, sections:(c.sections || []).map(x => Object.assign({}, x, {id:uid()}))}))}))}))}));
+      rec.days = clone(s.days).map(d => ({id:uid(), date:validIso(d.date) ? isoOf(addDays(pd(d.date), delta)) : d.date, slots:d.slots.map(sl => ({id:uid(), start:sl.start, end:sl.end, reserves:cp ? [...RSV(sl)] : [], general:cp ? [...GEN(sl)] : [], groups:sl.groups.map(g => ({id:uid(), halls:g.halls.slice(), proctors:cp ? g.proctors.slice() : [], courses:g.courses.map(c => Object.assign({}, c, {id:uid(), att:{p:'', a:'', d:''}, sections:(c.sections || []).map(x => Object.assign({}, x, {id:uid()}))}))}))}))}));
       normalize(rec);
       if(cp){ const n = stripFor(rec, SECT[meta.sector].gender); if(n) note = tt(` (أُزيل ${n} تكليف لأعضاء من الشطر الآخر)`, ` (${n} assignments of members from the other section were removed)`); }
     }
@@ -25435,7 +25454,7 @@ view.addEventListener('click', async e => {
     case 'demo': {
       if(S.days.length && !(await ask('سيتم استبدال محتوى الجدول الحالي بالمثال. هل تريد المتابعة؟', 'استبدال'))) return;
       S.meta = Object.assign(defaultMeta(), {year:'1448هـ', exam:'mid1', sector:'students', approverTitle:'رئيس القسم'});
-      S.days = normalize({days: clone(DEMO).map(d => ({id:uid(), date:d.date, slots:d.slots.map(s => ({id:uid(), start:s.start, end:s.end, reserve:s.reserve, groups:s.groups.map(g => ({id:uid(), halls:g.halls, proctors:g.proctors, courses:g.courses.map(c => ({id:uid(), name:c.name, codes:c.codes, count:c.count}))}))}))}))}).days;
+      S.days = normalize({days: clone(DEMO).map(d => ({id:uid(), date:d.date, slots:d.slots.map(s => ({id:uid(), start:s.start, end:s.end, reserves:s.reserve ? [s.reserve] : [], general:[], groups:s.groups.map(g => ({id:uid(), halls:g.halls, proctors:g.proctors, courses:g.courses.map(c => ({id:uid(), name:c.name, codes:c.codes, count:c.count}))}))}))}))}).days;
       save(); ui.tab = 'builder'; render(); toast('تم تحميل مثال من جدول 1448هـ.'); break;
     }
     case 'create': openCreate(); break;
@@ -25463,9 +25482,11 @@ view.addEventListener('click', async e => {
     case 'del-course': { const c = ctx(t).course; if(c){ group.courses = group.courses.filter(x => x !== c); save(); render(); } break; }
     case 'rm-hall': if(group){ group.halls = group.halls.filter(h => h !== t.dataset.id); save(); render(); } break;
     case 'rm-proc': if(group){ group.proctors = group.proctors.filter(p => p !== t.dataset.id); save(); render(); } break;
-    case 'rm-reserve': if(slot){ slot.reserve = null; save(); render(); } break;
+    case 'rm-reserve': if(slot){ slot.reserves = RSV(slot).filter(f => f !== t.dataset.id); save(); render(); } break;
+    case 'rm-general': if(slot){ slot.general = GEN(slot).filter(f => f !== t.dataset.id); save(); render(); } break;
+    case 'pick-general': if(slot) openPicker({title:'اختيار المراقب العام', multi:true, selected:GEN(slot), date:day.date, start:slot.start, end:slot.end, unit:slot.id + ':gen', onDone: ids => { slot.general = ids; save(); render(); }}); break;
     case 'pick-procs': if(group) openPicker({title:'اختيار المراقبين', multi:true, selected:group.proctors, date:day.date, start:slot.start, end:slot.end, unit:slot.id + ':' + group.id, onDone: ids => { group.proctors = ids; save(); render(); }}); break;
-    case 'pick-reserve': if(slot) openPicker({title:'اختيار المراقب الاحتياطي', multi:false, selected:slot.reserve ? [slot.reserve] : [], date:day.date, start:slot.start, end:slot.end, unit:slot.id + ':res', onDone: ids => { slot.reserve = ids[0] || null; save(); render(); }}); break;
+    case 'pick-reserve': if(slot) openPicker({title:'اختيار المراقبين الاحتياطيين', multi:true, selected:RSV(slot), date:day.date, start:slot.start, end:slot.end, unit:slot.id + ':res', onDone: ids => { slot.reserves = ids; save(); render(); }}); break;
     case 'print-full': doPrint(fullSheets('staff'), docName('staff')); break;
     case 'print-stu': doPrint(fullSheets('stu'), docName('stu')); break;
     case 'html-full': exportHTML(fullSheets('staff'), 'staff'); break;
