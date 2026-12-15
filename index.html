@@ -23479,7 +23479,7 @@ const STR = {
     memberTag:'عضو هيئة التدريس', iName:'الاسم', iDept:'القسم العلمي', iUser:'رمز المستخدم', iSect:'الشطر', iExam:'نوع الاختبار', iSem:'الفصل / العام',
     num:'م', dayDate:'اليوم والتاريخ', duty:'المهمة', coProc:'يشاركه المراقبة', dutyPrc:'مراقبة', dutyRes:'احتياطي',
     resNote:'احتياطي: يُستدعى عند الحاجة', noDuty:'لا توجد مهام مسجلة لهذا العضو.', total:'إجمالي المهام', dutyPrcN:'مراقبة', dutyResN:'احتياطي',
-    apBy:'المعتمِد للجدول', apSig:'التوقيع', apDate:'تاريخ الاعتماد', apAck:'علم عضو هيئة التدريس',
+    apBy:'يعتمد', apSig:'التوقيع', apDate:'تاريخ الاعتماد', apAck:'توقيع عضو هيئة التدريس',
     designed:'تصميم', designer:'أ.د. محمود المزين', schedOf:'جدول ', ce:'م', ah:'هـ'
   },
   en:{
@@ -23493,7 +23493,7 @@ const STR = {
     memberTag:'Faculty Member', iName:'Name', iDept:'Department', iUser:'User Code', iSect:'Section', iExam:'Exam Type', iSem:'Semester / Year',
     num:'#', dayDate:'Day & Date', duty:'Duty', coProc:'Co-proctors', dutyPrc:'Proctor', dutyRes:'Reserve',
     resNote:'Reserve: on call when needed', noDuty:'No duties assigned to this member.', total:'Total duties', dutyPrcN:'Proctoring', dutyResN:'Reserve',
-    apBy:'Approved by', apSig:'Signature', apDate:'Approval date', apAck:'Faculty member acknowledgment',
+    apBy:'Approved by', apSig:'Signature', apDate:'Approval date', apAck:'Faculty member signature',
     designed:'Designed by', designer:'Prof. Dr. Mahmoud Al-Muzayyin', schedOf:'Schedule — ', ce:'', ah:'AH'
   }
 };
@@ -23647,13 +23647,13 @@ const todayIso = () => isoOf(new Date());
 const defaultMeta = () => ({
   univ:'جامعة طيبة', college:'كلية علوم وهندسة الحاسبات بينبع', univEn:'Taibah University', collegeEn:'College of Computer Science and Engineering – Yanbu', office:'مكتب الدعم الطلابي', officeEn:'Student Support Office',
   term:'الأول', year:'1448هـ', exam:'mid1', sector:'students', hijriOffset:0,
-  approverName:'', approverTitle:'وكيل الكلية للشؤون الأكاديمية', approverNameEn:'', approverTitleEn:'Vice Dean for Academic Affairs', reportPrepName:'', reportPrepTitle:'', reportNotes:'', approvalDate:todayIso(), showApprovalFull:true, memberSign:true, showSections:false
+  approverName:'د. ماجد بن متعب الوتير', approverTitle:'وكيل الكلية للشؤون الأكاديمية', approverNameEn:'', approverTitleEn:'Vice Dean for Academic Affairs', reportPrepName:'', reportPrepTitle:'', reportNotes:'', approvalDate:todayIso(), showApprovalFull:true, memberSign:true, showSections:false
 });
 function normalize(s){
   s = s && typeof s === 'object' ? s : {};
   s.id = s.id || uid(); s.created = s.created || Date.now(); s.updated = s.updated || Date.now();
   s.meta = Object.assign(defaultMeta(), s.meta || {});
-  { const m = s.meta, D = defaultMeta(); if(!String(m.approverTitle || '').trim() || /^\s*رئيس\s+القسم\s*$/.test(m.approverTitle)) m.approverTitle = D.approverTitle; if(!String(m.approverTitleEn || '').trim() || /^\s*(head of (the )?department|department head|hod)\s*$/i.test(m.approverTitleEn)) m.approverTitleEn = D.approverTitleEn; }
+  { const m = s.meta, D = defaultMeta(); if(!String(m.approverName || '').trim()) m.approverName = D.approverName; if(!String(m.approverTitle || '').trim() || /^\s*رئيس\s+القسم\s*$/.test(m.approverTitle)) m.approverTitle = D.approverTitle; if(!String(m.approverTitleEn || '').trim() || /^\s*(head of (the )?department|department head|hod)\s*$/i.test(m.approverTitleEn)) m.approverTitleEn = D.approverTitleEn; }
   if(!SECT[s.meta.sector]) s.meta.sector = 'students';
   if(!EXAMS[s.meta.exam]) s.meta.exam = 'mid1';
   s.days = Array.isArray(s.days) ? s.days : [];
@@ -24094,7 +24094,7 @@ function fullTable(days, kind, showCount){
 function approvalHTML(withMember){
   const m = S.meta, h = hijri(m.approvalDate), p = docParts(), blank = '<div class="dots"></div>';
   return `<div class="approval" style="--cols:${withMember ? 4 : 3}">
-    <div class="ap"><div class="al">${T('apBy')}</div><div class="av">${p.apName ? esc(p.apName) : blank}</div><div class="as">${esc(p.apTitle)}</div></div>
+    <div class="ap"><div class="al">${T('apBy')}</div>${p.apTitle ? `<div class="av" style="font-size:.92em">${esc(p.apTitle)}</div>` : ''}<div class="av">${p.apName ? esc(p.apName) : blank}</div></div>
     <div class="ap"><div class="al">${T('apSig')}</div><div class="sigline"></div></div>
     <div class="ap"><div class="al">${T('apDate')}</div>${validIso(m.approvalDate) ? `<div class="av"><span class="ltr">${greg(m.approvalDate)}</span> ${T('ce')}</div><div class="as">${h ? `<span class="ltr">${h}</span> ${T('ah')}` : ''}</div>` : blank}</div>
     ${withMember ? `<div class="ap"><div class="al">${T('apAck')}</div><div class="sigline"></div></div>` : ''}</div>`;
@@ -24297,7 +24297,7 @@ async function exportDocx(kind, id){
     const box = (label, body) => cell_([P_([R_(label, {bold:true, size:16, color:DX.ind})]), ...body], w, 'FFFFFF', {borders:{top:{style:BorderStyle.SINGLE, size:6, color:'C9CAE6'}, bottom:{style:BorderStyle.SINGLE, size:6, color:'C9CAE6'}, left:{style:BorderStyle.SINGLE, size:6, color:'C9CAE6'}, right:{style:BorderStyle.SINGLE, size:6, color:'C9CAE6'}}});
     const sig = () => [P_([], {spacing:{before:520, after:0}, border:{bottom:{style:BorderStyle.SINGLE, size:6, color:'8A8CB8', space:1}}})];
     const cells = [
-      box(T('apBy'), [P_([R_(p.apName || '', {bold:true, size:20})], {spacing:{before:60, after:0}}), P_([R_(p.apTitle || ' ', {size:16, color:DX.mut})]), ...(p.apName ? [] : [P_([], {spacing:{before:200, after:0}, border:{bottom:{style:BorderStyle.DOTTED, size:6, color:'8A8CB8', space:1}}})])]),
+      box(T('apBy'), [P_([R_(p.apTitle || ' ', {bold:true, size:18})], {spacing:{before:60, after:0}}), P_([R_(p.apName || '', {bold:true, size:20})]), ...(p.apName ? [] : [P_([], {spacing:{before:200, after:0}, border:{bottom:{style:BorderStyle.DOTTED, size:6, color:'8A8CB8', space:1}}})])]),
       box(T('apSig'), sig()),
       box(T('apDate'), validIso(m.approvalDate) ? [P_([R_(`${greg(m.approvalDate)} ${T('ce')}`.trim(), {bold:true, size:20})], {spacing:{before:60, after:0}}), P_([R_(h ? `${h} ${T('ah')}` : ' ', {size:16, color:DX.mut})])] : [P_([], {spacing:{before:300, after:0}, border:{bottom:{style:BorderStyle.DOTTED, size:6, color:'8A8CB8', space:1}}})])
     ];
@@ -24460,7 +24460,7 @@ async function exportDocx(kind, id){
     const bx = (w, label, kids) => cell_([P_([R_(label, {bold:true, size:16, color:DX.ind})]), ...kids], w, 'FFFFFF');
     const sigT = tbl_([new TableRow({cantSplit:true, children:[
       bx(sw[0], T('rPrepBy'), [P_([R_(m.reportPrepName || '', {bold:true, size:20})], {spacing:{before:60}}), P_([R_(m.reportPrepTitle || ' ', {size:16, color:DX.mut})]), ...(m.reportPrepName ? [] : [blank()]), sigLine()]),
-      bx(sw[1], T('apBy'), [P_([R_(p.apName || '', {bold:true, size:20})], {spacing:{before:60}}), P_([R_(p.apTitle || ' ', {size:16, color:DX.mut})]), ...(p.apName ? [] : [blank()]), sigLine()]),
+      bx(sw[1], T('apBy'), [P_([R_(p.apTitle || ' ', {bold:true, size:18})], {spacing:{before:60}}), P_([R_(p.apName || '', {bold:true, size:20})]), ...(p.apName ? [] : [blank()]), sigLine()]),
       bx(sw[2], T('apDate'), validIso(m.approvalDate) ? [P_([R_(`${greg(m.approvalDate)} ${T('ce')}`.trim(), {bold:true, size:20})], {spacing:{before:60}}), P_([R_(hijri(m.approvalDate) ? `${hijri(m.approvalDate)} ${T('ah')}` : ' ', {size:16, color:DX.mut})])] : [blank()])]})], sw);
     const s3 = [secTitle(T('rHalls')), dataTable([T('hall'), T('rSessions'), T('kDays'), T('kStudents')], hRows, [10, 10, 10, 10]), secTitle(T('rWork')),
       P_([R_(`${T('rWorkSum')}: ${tt('المتوسط', 'average')} ${st.avg.toFixed(1)} · ${tt('الأدنى', 'min')} ${st.min} · ${tt('الأعلى', 'max')} ${st.max} · ${T('kProctors')}: ${st.nProctors} · ${tt('احتياطي', 'reserve')}: ${st.nReserves} · ${tt('مراقب عام', 'general')}: ${st.nGenerals}`, {size:16, color:DX.mut})], {spacing:{after:80}}),
@@ -25161,7 +25161,7 @@ function reportSheets(){
 function reportSigHTML(){
   const m = S.meta, p = docParts(), h = hijri(m.approvalDate), blank = '<div class="dots"></div>';
   return `<div class="approval" style="--cols:3"><div class="ap"><div class="al">${T('rPrepBy')}</div><div class="av">${m.reportPrepName ? esc(m.reportPrepName) : blank}</div><div class="as">${esc(m.reportPrepTitle)}</div><div class="sigline" style="margin-top:9mm"></div></div>
-    <div class="ap"><div class="al">${T('apBy')}</div><div class="av">${p.apName ? esc(p.apName) : blank}</div><div class="as">${esc(p.apTitle)}</div><div class="sigline" style="margin-top:9mm"></div></div>
+    <div class="ap"><div class="al">${T('apBy')}</div>${p.apTitle ? `<div class="av" style="font-size:.92em">${esc(p.apTitle)}</div>` : ''}<div class="av">${p.apName ? esc(p.apName) : blank}</div><div class="sigline" style="margin-top:9mm"></div></div>
     <div class="ap"><div class="al">${T('apDate')}</div>${validIso(m.approvalDate) ? `<div class="av"><span class="ltr">${greg(m.approvalDate)}</span> ${T('ce')}</div><div class="as">${h ? `<span class="ltr">${h}</span> ${T('ah')}` : ''}</div>` : blank}</div></div>`;
 }
 function refreshReport(){ const el = $('#reportPrev'); if(el) el.innerHTML = reportSheets(); }
