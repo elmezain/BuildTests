@@ -23647,13 +23647,13 @@ const todayIso = () => isoOf(new Date());
 const defaultMeta = () => ({
   univ:'جامعة طيبة', college:'كلية علوم وهندسة الحاسبات بينبع', univEn:'Taibah University', collegeEn:'College of Computer Science and Engineering – Yanbu', office:'مكتب الدعم الطلابي', officeEn:'Student Support Office',
   term:'الأول', year:'1448هـ', exam:'mid1', sector:'students', hijriOffset:0,
-  approverName:'د. ماجد بن متعب الوتير', approverTitle:'وكيل الكلية للشؤون الأكاديمية', approverNameEn:'', approverTitleEn:'Vice Dean for Academic Affairs', reportPrepName:'', reportPrepTitle:'', reportNotes:'', approvalDate:todayIso(), showApprovalFull:true, memberSign:true, showSections:false
+  approverName:'د. عبداللطيف بن إبراهيم المديفر', approverTitle:'وكيل الكلية للشؤون الأكاديمية', approverNameEn:'', approverTitleEn:'Vice Dean for Academic Affairs', reportPrepName:'', reportPrepTitle:'', reportNotes:'', approvalDate:todayIso(), showApprovalFull:true, memberSign:true, showSections:false
 });
 function normalize(s){
   s = s && typeof s === 'object' ? s : {};
   s.id = s.id || uid(); s.created = s.created || Date.now(); s.updated = s.updated || Date.now();
   s.meta = Object.assign(defaultMeta(), s.meta || {});
-  { const m = s.meta, D = defaultMeta(); if(!String(m.approverName || '').trim()) m.approverName = D.approverName; if(!String(m.approverTitle || '').trim() || /^\s*رئيس\s+القسم\s*$/.test(m.approverTitle)) m.approverTitle = D.approverTitle; if(!String(m.approverTitleEn || '').trim() || /^\s*(head of (the )?department|department head|hod)\s*$/i.test(m.approverTitleEn)) m.approverTitleEn = D.approverTitleEn; }
+  { const m = s.meta, D = defaultMeta(); if(!String(m.approverName || '').trim() || /ماجد\s+بن\s+متعب\s+الوتير/.test(m.approverName)) m.approverName = D.approverName; if(!String(m.approverTitle || '').trim() || /^\s*رئيس\s+القسم\s*$/.test(m.approverTitle)) m.approverTitle = D.approverTitle; if(!String(m.approverTitleEn || '').trim() || /^\s*(head of (the )?department|department head|hod)\s*$/i.test(m.approverTitleEn)) m.approverTitleEn = D.approverTitleEn; }
   if(!SECT[s.meta.sector]) s.meta.sector = 'students';
   if(!EXAMS[s.meta.exam]) s.meta.exam = 'mid1';
   s.days = Array.isArray(s.days) ? s.days : [];
